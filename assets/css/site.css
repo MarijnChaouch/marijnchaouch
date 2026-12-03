@@ -3179,3 +3179,18 @@ html:not(.mo) .hvl-first .hvg-title, .hvl-first .hvg-title.mo-in { transform-sty
 .hvl-first .hvg-title > .spin-f, .hvl-first .hvg-title > .spin-b { grid-area: 1 / 1; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .hvl-first .hvg-title > .spin-b { transform: rotateY(180deg); }
 html.mo .hvl-first .hvg-title:not(.mo-in) > .spin-b { visibility: hidden; }
+
+/* stapel: vak precies zo breed als het beeld (via --r), zodat de geluidsknop in de hoek van de video zit en niet ernaast */
+html .case .stack .item[style*="--r"]:not(.feature) { width: min(100%, calc(var(--imgmax) * var(--r))); justify-self: start; }
+html .case .stack .item[style*="--r"]:not(.feature):nth-child(even) { width: min(78%, calc(var(--imgmax) * var(--r))); justify-self: end; }
+html .case .stack .item[style*="--r"]:not(.feature) img,
+html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height: auto; margin: 0; object-position: center; }
+@media (min-width: 720px) {
+  html .case .stack .item[style*="--r"]:not(.feature):nth-child(n) { width: min(100%, calc(var(--imgmax) * var(--r))); }
+  html .case .stack .item[style*="--r"]:not(.feature):nth-child(3n+1) { justify-self: start; }
+  html .case .stack .item[style*="--r"]:not(.feature):nth-child(3n+2) { justify-self: end; }
+  html .case .stack .item[style*="--r"]:not(.feature):nth-child(3n+3),
+  html .case .stack .item.full[style*="--r"]:not(.feature):nth-child(n) { justify-self: center; }
+  html .case .stack.flip .item[style*="--r"]:not(.feature):nth-child(3n+1) { justify-self: end; }
+  html .case .stack.flip .item[style*="--r"]:not(.feature):nth-child(3n+2) { justify-self: start; }
+}

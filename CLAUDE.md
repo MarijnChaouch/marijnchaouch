@@ -103,6 +103,8 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 - Geen achtergrondkleuren per project (`paint(p)` staat uit).
 - Beelden vullen nooit het hele scherm (wens Marijn): max `--imgmax` (76svh) hoog, in eigen vorm, niet bijgesneden.
   Onder een project verspringen ze links/rechts; `span: full` voor brede beelden (breder vak, midden).
+- Stapel-vakken zijn precies zo breed als hun beeld (`--r` x `--imgmax`, links/rechts/midden via justify-self), zodat de
+  geluidsknop in de hoek van de video zit en niet in het zwart ernaast (dec 2026).
 - Optioneel veld `agency` verschijnt als 'Agency' bij de gegevens.
 - Opzetten `film` (hoofdfilm staand rechts, titel en gegevens links, knop 'Sound on') en `center` (film in het midden,
   kolommen links/rechts, tekst als citaat). Veld `hidden: true` verbergt een project overal.
