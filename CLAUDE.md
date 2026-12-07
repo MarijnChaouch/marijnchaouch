@@ -227,3 +227,10 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
   (PAL teaser/reels, PAL Lookbook-clips, Snipes BTS, Mizuno rocks en 13, Ravi render en ring). Previews (`cover`) blijven stil.
   Nieuwe case-video's dus MET geluid encoderen.
 - CSS/JS-links hebben `?v=<datumtijd>` (nov 2026): bij elke wijziging aan site.js/site.css dat nummer ophogen, anders kan Safari op iPhone de oude code uit het geheugen houden.
+
+## Ravi Nagarkar ringen-site (/ravi, 7-12-2026)
+
+- Losse site voor Ravi's ringen (naar palmer-dinnerware.com), live op marijnchaouch.com/ravi (openbaar, `noindex`, niet gelinkt vanuit het menu).
+- Bron en werkmap: ~/Desktop/ravi-nagarkar-site (lokaal `python3 tools/server.py`, poort 8793). De map `ravi/` hier is een kopie
+  met `<base href="/ravi/">` in index.html en ring.html; na wijzigingen opnieuw kopiëren (assets, media/ai, media/ig, de twee html's).
+- Ringbeelden zijn AI-beelden (Higgsfield) op basis van Ravi's Instagram-foto's; ringpagina's via `ring.html#<slug>`.
