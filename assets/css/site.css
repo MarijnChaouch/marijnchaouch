@@ -3211,11 +3211,6 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
 .ft-name { position: relative; margin-top: 28px; overflow: hidden; color: var(--ink); }
 .ft-name p { margin: 0 0 -.15em; font-weight: 700; line-height: .84; letter-spacing: -0.055em; white-space: nowrap; }
 .ft-name p > span { display: inline-block; }
-/* onderkant van de naam vervaagt, zoals het voorbeeld */
-.ft-name p { position: relative; }
-.ft-name p::after { content: ""; position: absolute; left: 0; right: 0; bottom: .15em; height: .42em; pointer-events: none;
-  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 85%); mask-image: linear-gradient(to bottom, transparent, #000 85%); }
 .ft-name p > span .ft-br { display: inline; }
 @media (min-width: 720px) { .ft-name p > span .ft-br { display: none; } }
 @media (hover: hover) {

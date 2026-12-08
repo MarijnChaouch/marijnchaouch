@@ -228,7 +228,7 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
   Nieuwe case-video's dus MET geluid encoderen.
 - Footer (dec 2026, naar gakuyen.com die Marijn mooi vond): `footer()` in site.js bouwt elke `footer.foot` om: grote zin uit
   `contactHeading` (tot ' and ' wit, rest grijs), Email en Social (ronde witte iconen voor instagram/vimeo/linkedin als ze in site.json staan),
-  lijn, plaats/status/©, en 'MARIJN CHAOUCH' groot onderaan, afgesneden en onderaan vervaagd (telefoon op twee regels).
+  lijn, plaats/status/©, en 'MARIJN CHAOUCH' groot onderaan, afgesneden, zonder blur (Marijn, dec 2026; telefoon op twee regels).
   Op Contact alleen lijn en naam (de zin staat daar al). De grote naam onder Work (`.wi-word`) is weg.
 - CSS/JS-links hebben `?v=<datumtijd>` (nov 2026): bij elke wijziging aan site.js/site.css dat nummer ophogen, anders kan Safari op iPhone de oude code uit het geheugen houden.
 
