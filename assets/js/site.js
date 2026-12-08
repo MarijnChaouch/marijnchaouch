@@ -607,6 +607,36 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
+  /* footer (dec 2026, naar gakuyen.com): grote zin wit en grijs, mail en social, lijn, plaats en jaar, naam groot en afgesneden onderaan */
+  var ICONS = {
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    vimeo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7.4c-.1 2-1.5 4.7-4.2 8.2-2.8 3.6-5.1 5.4-7.1 5.4-1.2 0-2.2-1.1-3-3.4L6.1 11.6C5.5 9.3 4.9 8.2 4.2 8.2c-.1 0-.7.3-1.6 1L1.6 7.9l3-2.6C6 4.1 7 3.5 7.7 3.4c1.6-.2 2.6.9 3 3.3.4 2.6.7 4.2.8 4.8.5 2.1 1 3.2 1.5 3.2.4 0 1.1-.7 2-2.1.9-1.4 1.4-2.5 1.5-3.2.1-1.2-.4-1.8-1.5-1.8-.5 0-1 .1-1.5.3 1-3.3 2.9-4.9 5.8-4.8 2.1.1 3.1 1.4 2.9 4.1z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg>'
+  };
+  function footer() {
+    var f = document.querySelector('footer.foot');
+    if (!f) return;
+    var contact = /contact/.test(location.pathname);
+    var h = S.contactHeading || '', cut = h.indexOf(' and ');
+    var say = cut > 0 ? '<span>' + esc(h.slice(0, cut)) + '</span> <span class="ft-dim">' + esc(h.slice(cut + 1)) + '</span>' : esc(h);
+    var social = [['instagram', 'Instagram'], ['vimeo', 'Vimeo'], ['linkedin', 'LinkedIn']]
+      .filter(function (s) { return S[s[0]]; })
+      .map(function (s) { return '<a class="ft-ico" href="' + esc(S[s[0]]) + '" target="_blank" rel="noopener" aria-label="' + s[1] + '">' + ICONS[s[0]] + '</a>'; })
+      .join('');
+    f.classList.add('ft');
+    f.innerHTML =
+      (contact ? '' :
+        (h ? '<p class="ft-say">' + say + '</p>' : '') +
+        '<div class="ft-cols">' +
+          '<div class="ft-col"><span class="ft-l">Email</span><a class="ft-mail" data-t="email" href="contact.html">Contact</a></div>' +
+          (social ? '<div class="ft-col"><span class="ft-l">Social</span><div class="ft-icons">' + social + '</div></div>' : '') +
+        '</div>') +
+      '<div class="ft-meta"><span>Based in ' + esc(S.location || 'Amsterdam, NL') + '</span>' +
+        (S.status ? '<span>' + esc(S.status) + '</span>' : '') +
+        '<span>© 2026 Marijn Chaouch</span></div>' +
+      '<div class="ft-name" aria-hidden="true"><p data-fit><span>MARIJN <br class="ft-br">CHAOUCH</span></p></div>';
+  }
+
   /* teksten uit data/site.json */
 
   function texts() {
@@ -1364,6 +1394,7 @@
         /* "hidden": true houdt een project van de site (bijv. tot een lancering) */
         P = ((out[0] && out[0].projects) || []).filter(function (p) { return !p.hidden; });
         S = out[1] || {};
+        footer();
         texts();
         parallax();
         fit();

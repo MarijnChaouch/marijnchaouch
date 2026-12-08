@@ -3194,3 +3194,39 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
   html .case .stack.flip .item[style*="--r"]:not(.feature):nth-child(3n+1) { justify-self: end; }
   html .case .stack.flip .item[style*="--r"]:not(.feature):nth-child(3n+2) { justify-self: start; }
 }
+
+/* ---------- footer (dec 2026, naar gakuyen.com): zin groot wit/grijs, mail en social, lijn, naam groot onderaan, afgesneden en vervaagd ---------- */
+.foot.ft { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 96px; padding: 0; font-size: 15px; color: var(--soft); }
+.ft-say { margin: 0 0 56px; max-width: 13em; color: var(--ink); font-size: clamp(36px, 10vw, 92px); font-weight: 600; line-height: .98; letter-spacing: -0.045em; }
+.ft-say .ft-dim { color: var(--soft); }
+.ft-cols { display: flex; flex-direction: column; gap: 32px; }
+.ft-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.ft-l { color: var(--soft); font-size: 15px; font-weight: 500; }
+.ft-mail { color: var(--ink); font-size: 19px; font-weight: 500; }
+.ft-icons { display: flex; gap: 10px; }
+.ft-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--paper); transition: opacity .25s ease; }
+.ft-ico svg { width: 21px; height: 21px; }
+.ft-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--soft); color: var(--soft); font-size: 13px; font-weight: 500; }
+.ft-meta span:last-child { flex-basis: 100%; }
+.ft-name { position: relative; margin-top: 28px; overflow: hidden; color: var(--ink); }
+.ft-name p { margin: 0 0 -.15em; font-weight: 700; line-height: .84; letter-spacing: -0.055em; white-space: nowrap; }
+.ft-name p > span { display: inline-block; }
+/* onderkant van de naam vervaagt, zoals het voorbeeld */
+.ft-name p { position: relative; }
+.ft-name p::after { content: ""; position: absolute; left: 0; right: 0; bottom: .15em; height: .42em; pointer-events: none;
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 85%); mask-image: linear-gradient(to bottom, transparent, #000 85%); }
+.ft-name p > span .ft-br { display: inline; }
+@media (min-width: 720px) { .ft-name p > span .ft-br { display: none; } }
+@media (hover: hover) {
+  .ft-mail:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ft-ico:hover { opacity: .7; }
+}
+@media (min-width: 720px) {
+  .foot.ft { margin-top: 160px; }
+  .ft-say { margin-bottom: 80px; }
+  .ft-cols { flex-direction: row; gap: 120px; }
+  .ft-meta { margin-top: 72px; }
+  .ft-meta span:last-child { flex-basis: auto; margin-left: auto; }
+  .ft-name { margin-top: 40px; }
+}
