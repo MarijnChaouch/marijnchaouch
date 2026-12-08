@@ -617,8 +617,6 @@
     var f = document.querySelector('footer.foot');
     if (!f) return;
     var contact = /contact/.test(location.pathname);
-    var h = S.contactHeading || '', cut = h.indexOf(' and ');
-    var say = cut > 0 ? '<span>' + esc(h.slice(0, cut)) + '</span> <span class="ft-dim">' + esc(h.slice(cut + 1)) + '</span>' : esc(h);
     var social = [['instagram', 'Instagram'], ['vimeo', 'Vimeo'], ['linkedin', 'LinkedIn']]
       .filter(function (s) { return S[s[0]]; })
       .map(function (s) { return '<a class="ft-ico" href="' + esc(S[s[0]]) + '" target="_blank" rel="noopener" aria-label="' + s[1] + '">' + ICONS[s[0]] + '</a>'; })
@@ -626,7 +624,6 @@
     f.classList.add('ft');
     f.innerHTML =
       (contact ? '' :
-        (h ? '<p class="ft-say">' + say + '</p>' : '') +
         '<div class="ft-cols">' +
           '<div class="ft-col"><span class="ft-l">Email</span><a class="ft-mail" data-t="email" href="contact.html">Contact</a></div>' +
           (social ? '<div class="ft-col"><span class="ft-l">Social</span><div class="ft-icons">' + social + '</div></div>' : '') +
