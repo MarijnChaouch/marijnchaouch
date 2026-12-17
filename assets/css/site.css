@@ -3242,3 +3242,6 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
 }
 /* elke naam op één regel (lange titels hebben een korte naam `short` in projects.json) */
 .nl-name { white-space: nowrap; }
+/* vierkantjes groter (Marijn, dec 2026): bijna de hele regelhoogte, iets ruimte ertussen */
+.nl-row { gap: .2em; padding: .045em 0; }
+.nl-thumb { width: .9em; height: .9em; margin-top: -.03em; }

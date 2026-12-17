@@ -162,7 +162,7 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 - Per apparaat een eigen standaard (22-10-2026): desktop `data-style="panoramis"` (vastgezet 22-10-2026), telefoon (<720px) `data-style-mobile="list"`
   op `<main>` in index.html. De keuze in de balk wordt per apparaat bewaard (`homepick-d` / `homepick-m` in localStorage).
 - Lijst (combi sinds 22-10-2026): 'Selected (Work) 24–26' smal en groot midden in het eerste scherm (`.hvl-first`), daaronder sinds dec 2026 de namenlijst
-  (`nameList()`, `.nl`): titels groot in hoofdletters strak onder elkaar, klein vierkant beeldje links, geen lijnen, klant of jaar (naar een voorbeeld dat Marijn vet vond).
+  (`nameList()`, `.nl`): titels groot in hoofdletters strak onder elkaar, vierkant beeldje links (0.9em, bijna regelhoogte; groter op wens Marijn), alle projecten (geen selectie), geen lijnen, klant of jaar (naar een voorbeeld dat Marijn vet vond).
   Work op de telefoon blijft het raster met kaarten (Marijn: 'work staat goed').
   Elke naam op één regel (Marijn: geen afbreking): lange titels hebben `short` in projects.json (Mizuno, PAL, Personal, TCS Marathon,
   PAL FW26, Bacardi, Sunnery & Ryan, Travelteq; door Marijn goedgekeurd dec 2026). Nieuw project met lange titel: eerst Marijn een korte naam vragen. Bijschriften op Panoramis wit.
