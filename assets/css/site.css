@@ -3240,3 +3240,5 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
   .nl:hover .nl-row { opacity: .35; }
   .nl .nl-row:hover { opacity: 1; }
 }
+/* elke naam op één regel (lange titels hebben een korte naam `short` in projects.json) */
+.nl-name { white-space: nowrap; }

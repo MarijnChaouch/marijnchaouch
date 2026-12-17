@@ -37,7 +37,8 @@
       "reel": true,
       "year": "2026",
       "heroRatio": 0.5639,
-      "thumb": "/media/thumb_mizuno-neo-accera.jpg"
+      "thumb": "/media/thumb_mizuno-neo-accera.jpg",
+      "short": "Mizuno"
     },
     {
       "color": "#C92C1D",
@@ -196,7 +197,8 @@
       "ratio": "9 / 16",
       "heroRatio": 0.5625,
       "heroCount": 1,
-      "thumb": "/media/thumb_pal-sporting-goods.jpg"
+      "thumb": "/media/thumb_pal-sporting-goods.jpg",
+      "short": "PAL"
     },
     {
       "title": "PAL Lookbook FW26",
@@ -263,7 +265,8 @@
       "ratio": "9 / 16",
       "heroRatio": 0.5625,
       "heroCount": 4,
-      "thumb": "/media/thumb_pal-lookbook-fw26.jpg"
+      "thumb": "/media/thumb_pal-lookbook-fw26.jpg",
+      "short": "PAL FW26"
     },
     {
       "title": "Mille Monferin",
@@ -335,7 +338,8 @@
       ],
       "ratio": "16 / 9",
       "heroRatio": 1.7778,
-      "thumb": "/media/thumb_travelteq-amalfi.jpg"
+      "thumb": "/media/thumb_travelteq-amalfi.jpg",
+      "short": "Travelteq"
     },
     {
       "caption": "",
@@ -358,7 +362,8 @@
       "media": [],
       "ratio": "5 / 4",
       "heroRatio": 1.25,
-      "thumb": "/media/thumb_bacardi-lowlands.jpg"
+      "thumb": "/media/thumb_bacardi-lowlands.jpg",
+      "short": "Bacardi"
     },
     {
       "color": "#31c760",
@@ -468,7 +473,8 @@
       "title": "Sunnery James & Ryan Marciano",
       "reel": false,
       "year": "2024",
-      "heroRatio": 0.6665
+      "heroRatio": 0.6665,
+      "short": "Sunnery & Ryan"
     },
     {
       "title": "TCS Marathon Amsterdam",
@@ -516,7 +522,8 @@
           "ratio": 0.8001
         }
       ],
-      "heroRatio": 0.8
+      "heroRatio": 0.8,
+      "short": "TCS Marathon"
     },
     {
       "title": "Personal Project",
@@ -593,7 +600,8 @@
           "ratio": 0.6665
         }
       ],
-      "heroRatio": 1.4993
+      "heroRatio": 1.4993,
+      "short": "Personal"
     },
     {
       "title": "Ravi Nagarkar",

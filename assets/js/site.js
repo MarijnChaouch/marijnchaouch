@@ -915,7 +915,7 @@
     return '<div class="nl">' + list.map(function (p) {
       var still = p.thumb || (coverType(p) === 'video' ? poster(cover(p)) : cover(p));
       return '<a class="nl-row" href="' + link(p) + '">' + shot('image', still, p.title, 'nl-thumb') +
-        '<span class="nl-name">' + esc(p.title) + '</span></a>';
+        '<span class="nl-name">' + esc(p.short || p.title) + '</span></a>';
     }).join('') + '</div>';
   }
   function byYear() {
