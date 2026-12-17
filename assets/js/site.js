@@ -854,7 +854,12 @@
     fit(box);
     soundButtons(box);
     if (pick === 'marthens') swap(box);
-    if (pick === 'namen') namesPreview(box);
+    if (pick === 'namen') {
+      namesPreview(box);
+      /* naam groot midden in de kopbalk, zoals bij Panoramis (Marijn: 'mijn naam staat nergens meer op desktop') */
+      var nbar = document.querySelector('.bar');
+      if (nbar && !nbar.querySelector('.hvp-name')) nbar.appendChild(el('h1', 'hvp-name', 'Marijn Chaouch'));
+    }
     swipeCount(box);
     if (pick === 'panoramis') {
       strip(box.querySelector('[data-strip]'));
@@ -1089,7 +1094,7 @@
         made[k].classList.toggle('on', on);
         if (v) { if (on) { var go = v.play(); if (go && go.catch) go.catch(function () {}); } else v.pause(); }
       });
-      cap.innerHTML = '<b>' + esc(p.title) + '</b><span>' + esc(p.client) + ' · ' + esc(p.year) + ' · ' + (p.kind === 'video' ? 'Video' : 'Photo') + '</span>';
+      cap.innerHTML = '<b>' + esc(p.title) + '</b><span>' + esc(p.client) + '<i class="sep"></i>' + esc(p.year) + '<i class="sep"></i>' + (p.kind === 'video' ? 'Video' : 'Photo') + '</span>';
       view.href = link(p);
     }
     Array.prototype.forEach.call(box.querySelectorAll('.nl-row'), function (a, k) {
@@ -1221,7 +1226,7 @@
         current = p;
         frame.innerHTML = '';
         frame.appendChild(media(coverType(p), cover(p), p.title, 'wi-shot', { poster: p.thumb }));
-        cap.innerHTML = '<b>' + esc(p.title) + '</b><span>' + esc(p.client) + ' \u00b7 ' + esc(p.year) + '</span>';
+        cap.innerHTML = '<b>' + esc(p.title) + '</b><span>' + esc(p.client) + '<i class="sep"></i>' + esc(p.year) + '</span>';
         side.href = link(p);
       }
       list.forEach(function (p) {

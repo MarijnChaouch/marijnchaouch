@@ -167,6 +167,7 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 - Desktop-home 'namen' (dec 2026, door Marijn gekozen, vervangt Panoramis; Panoramis nog te zien via `?stijl=panoramis`): dezelfde namenlijst links, alle 16 op één scherm
   (`--nfs` uit schermhoogte), rechts groot 4:5-voorbeeld dat wisselt bij muis op een naam (`namesPreview()`), titel en klant/jaar eronder.
   Staat als `data-style="namen"` op `<main>` in index.html (telefoon blijft `data-style-mobile="list"`).
+  Naam 'Marijn Chaouch' groot midden in de kopbalk (`.bar .hvp-name`), links klein '© 2026 Marijn Chaouch / Photography and Film' (Marijn: naam stond nergens).
   Elke naam op één regel (Marijn: geen afbreking): lange titels hebben `short` in projects.json (Mizuno, PAL, Personal, TCS Marathon,
   PAL FW26, Bacardi, Sunnery & Ryan, Travelteq; door Marijn goedgekeurd dec 2026). Nieuw project met lange titel: eerst Marijn een korte naam vragen. Bijschriften op Panoramis wit.
 - Portret: klein portret in het midden, naam groot en dun onderaan. Magazine: artikel-opmaak met serif-titels.
@@ -202,7 +203,7 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
   licht vloeiend scrollen met Lenis (lerp 0.18; 0.085 was 'te heftig') (`assets/js/lenis.min.js`, 1.1.13, lokaal), niet op Panoramis. Alles uit bij prefers-reduced-motion.
 - About 'Selected clients' = dezelfde merken als de logo's (site.json `clients`).
 - NOOIT streepjes op de site (Marijn, 22-10-2026: 'nooit nergens'): geen — of –, ook niet in paginatitels of JS-teksten.
-  Scheidingsteken is · (bijv. 'Work · Marijn Chaouch'), uitzondering: '24–26' in de kop 'Selected (Work)' op de telefoon-home mag wel (Marijn, 22-10-2026), geen koppeltekens in zijn teksten ('Hi Tec', 'red toned').
+  Scheidingsteken in tabtitels is · (bijv. 'Work · Marijn Chaouch'); in zichtbare tekst GEEN bolletjes (Marijn dec 2026: '·' voelt AI), gewoon ruimte (`<i class="sep">`), uitzondering: '24–26' in de kop 'Selected (Work)' op de telefoon-home mag wel (Marijn, 22-10-2026), geen koppeltekens in zijn teksten ('Hi Tec', 'red toned').
   Slugs in links (project?p=hi-tec) blijven zoals ze zijn.
 - Laden zonder flits (22-10-2026): de oude vaste home-inhoud (`.home-row`) is standaard verborgen (alleen bij `hv-fallback` zichtbaar);
   footer, grote naam, 'volgend project' en placeholders (`.ph`) zijn onzichtbaar tot `body.ready` (gezet na het opbouwen of bij offline()).
