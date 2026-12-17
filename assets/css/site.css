@@ -3262,3 +3262,8 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
   .hvn-cap { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; font-weight: 600; }
   .hvn-cap span { color: var(--soft); }
 }
+/* telefoon: vierkantjes nog groter (Marijn, dec 2026); rij wordt iets hoger, naam staat midden naast het blokje */
+@media (max-width: 719px) {
+  .nl-row { align-items: center; gap: .22em; padding: .06em 0; }
+  .nl-thumb { width: 1.12em; height: 1.12em; margin-top: 0; }
+}
