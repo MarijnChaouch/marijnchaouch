@@ -164,6 +164,9 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 - Lijst (combi sinds 22-10-2026): 'Selected (Work) 24–26' smal en groot midden in het eerste scherm (`.hvl-first`), daaronder sinds dec 2026 de namenlijst
   (`nameList()`, `.nl`): titels groot in hoofdletters strak onder elkaar, vierkant beeldje links (0.9em, bijna regelhoogte; groter op wens Marijn), alle projecten (geen selectie), geen lijnen, klant of jaar (naar een voorbeeld dat Marijn vet vond).
   Work op de telefoon blijft het raster met kaarten (Marijn: 'work staat goed').
+- Desktop-voorstel 'namen' (dec 2026, nog niet gekozen; bekijken via `?stijl=namen`): dezelfde namenlijst links, alle 16 op één scherm
+  (`--nfs` uit schermhoogte), rechts groot 4:5-voorbeeld dat wisselt bij muis op een naam (`namesPreview()`), titel en klant/jaar eronder.
+  Desktop-standaard blijft Panoramis tot Marijn kiest (dan `data-style="namen"` op `<main>` in index.html).
   Elke naam op één regel (Marijn: geen afbreking): lange titels hebben `short` in projects.json (Mizuno, PAL, Personal, TCS Marathon,
   PAL FW26, Bacardi, Sunnery & Ryan, Travelteq; door Marijn goedgekeurd dec 2026). Nieuw project met lange titel: eerst Marijn een korte naam vragen. Bijschriften op Panoramis wit.
 - Portret: klein portret in het midden, naam groot en dun onderaan. Magazine: artikel-opmaak met serif-titels.

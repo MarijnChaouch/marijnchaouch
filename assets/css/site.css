@@ -3245,3 +3245,20 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
 /* vierkantjes groter (Marijn, dec 2026): bijna de hele regelhoogte, iets ruimte ertussen */
 .nl-row { gap: .2em; padding: .045em 0; }
 .nl-thumb { width: .9em; height: .9em; margin-top: -.03em; }
+
+/* ---------- home 'namen' (desktop-voorstel dec 2026, ?stijl=namen): namenlijst links op één scherm, groot voorbeeld rechts ---------- */
+.hvn-view { display: none; }
+@media (min-width: 720px) {
+  .hvn { --nfs: min(calc((100svh - 200px) / 16.4), 4.4vw);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: start; padding: 24px 0 96px; }
+  .hvn .nl { padding: 0; }
+  .hvn .nl-row { font-size: var(--nfs); }
+  .hvn-view { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 12px; color: var(--ink);
+    width: calc((100svh - 200px) * .8); max-width: 38vw; }
+  .hvn-frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--frame); }
+  .hvn-shot { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+  .hvn-shot.on { opacity: 1; }
+  .hvn-shot img, .hvn-shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hvn-cap { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; font-weight: 600; }
+  .hvn-cap span { color: var(--soft); }
+}

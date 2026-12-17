@@ -855,6 +855,7 @@
     fit(box);
     soundButtons(box);
     if (pick === 'marthens') swap(box);
+    if (pick === 'namen') namesPreview(box);
     swipeCount(box);
     if (pick === 'panoramis') {
       strip(box.querySelector('[data-strip]'));
@@ -992,6 +993,11 @@
             '<span class="hvs-cap"><span>' + no2(p) + '</span><b>' + esc(p.title) + '</b><span>' + esc(p.year) + '</span></span></a>';
         }).join('') + '</div>' + homeTail();
     },
+    namen: function () {
+      /* desktop-versie van de namenlijst (dec 2026, voorstel): links alle namen op één scherm, rechts groot voorbeeld van waar de muis op staat */
+      return '<div class="hvn">' + nameList(byYear()) +
+        '<a class="hvn-view" data-hvn><div class="hvn-frame"></div><span class="hvn-cap"></span></a></div>';
+    },
     list: function () {
       /* naar 'Selected work': grote kop, rijen met dikke lijn, titel groot links en beeld rechts */
       /* combi (22-10-2026): 'Selected (Work) 24–26' (dit streepje mag van Marijn) midden in het eerste scherm, daaronder de rijen */
@@ -1064,6 +1070,34 @@
     }
     show();
     if (pics.length > 1) setInterval(function () { if (!document.hidden) { i = (i + 1) % pics.length; show(); } }, 3200);
+  }
+
+  /* namen (desktop): muis op een naam toont dat project groot rechts; beelden blijven bewaard zodat terugkeren meteen gaat */
+  function namesPreview(box) {
+    var view = box.querySelector('[data-hvn]');
+    if (!view) return;
+    var frame = view.querySelector('.hvn-frame'), cap = view.querySelector('.hvn-cap');
+    var list = byYear(), made = {}, current = null;
+    function show(p) {
+      if (!p || current === p) return;
+      current = p;
+      if (!made[p.slug]) {
+        made[p.slug] = media(coverType(p), cover(p), p.title, 'hvn-shot', { poster: p.thumb, manual: true });
+        frame.appendChild(made[p.slug]);
+      }
+      Object.keys(made).forEach(function (k) {
+        var on = k === p.slug, v = made[k].querySelector('video');
+        made[k].classList.toggle('on', on);
+        if (v) { if (on) { var go = v.play(); if (go && go.catch) go.catch(function () {}); } else v.pause(); }
+      });
+      cap.innerHTML = '<b>' + esc(p.title) + '</b><span>' + esc(p.client) + ' · ' + esc(p.year) + ' · ' + (p.kind === 'video' ? 'Video' : 'Photo') + '</span>';
+      view.href = link(p);
+    }
+    Array.prototype.forEach.call(box.querySelectorAll('.nl-row'), function (a, k) {
+      a.addEventListener('mouseenter', function () { show(list[k]); });
+      a.addEventListener('focus', function () { show(list[k]); });
+    });
+    show(list[0]);
   }
 
   /* panoramis: rij loopt rustig door, slepen of scrollen schuift hem; oneindig door de dubbele rij */
