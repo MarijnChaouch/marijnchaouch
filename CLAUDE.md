@@ -155,18 +155,17 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 ## Kop en homepage-varianten (21-10-2026)
 
 - Kop op elke pagina: links 'MARIJN CHAOUCH  PHOTOGRAPHY AND FILM' (link naar home), rechts 'MENU' / 'CLOSE' (telefoon/tablet).
-- Homepage vast (22-10-2026): telefoon Lijst (combi), desktop Panoramis (sinds dec 2026 desktop 'namen', zie onder). De keuzebalk is weg; opgeslagen keuzes tellen niet meer.
+- Homepage vast (22-10-2026): telefoon Lijst (combi), desktop Panoramis (dec 2026 even 'namen', terug naar Panoramis). De keuzebalk is weg; opgeslagen keuzes tellen niet meer.
   `?stijl=<naam>` werkt nog om een variant te bekijken (wordt niet bewaard). Andere varianten staan nog in `homeBuilders`.
 - Panoramis: links in de kop '© 2026 Marijn Chaouch / Photography and Film' (de mark, klein en grijs), de grote naam (`.hvp-name`, via JS in de kopbalk gezet) en het menu op één lijn; plaats en status onder de tekst onderaan, niet in de hero.
 - Panoramis op desktop is één scherm: de pagina scrolt niet, scrollen/slepen beweegt alleen de strook (`strip()` luistert op window).
 - Per apparaat een eigen standaard (22-10-2026): desktop `data-style="panoramis"` (vastgezet 22-10-2026), telefoon (<720px) `data-style-mobile="list"`
   op `<main>` in index.html. De keuze in de balk wordt per apparaat bewaard (`homepick-d` / `homepick-m` in localStorage).
 - Lijst (combi sinds 22-10-2026): 'Selected (Work) 24–26' smal en groot midden in het eerste scherm (`.hvl-first`), daaronder sinds dec 2026 de namenlijst
-  (`nameList()`, `.nl`): titels groot in hoofdletters strak onder elkaar, vierkant beeldje links (telefoon 1.4em, naam midden ernaast; desktop 0.9em; twee keer groter gemaakt op wens Marijn), alle projecten (geen selectie), geen lijnen, klant of jaar (naar een voorbeeld dat Marijn vet vond).
+  (`nameList()`, `.nl`): titels groot in hoofdletters strak onder elkaar, vierkant beeldje links (telefoon 1.12em, naam midden ernaast; 1.4em gaf te veel ruimte tussen de namen, Marijn: 'dit design werkt niet'; desktop 0.9em; twee keer groter gemaakt op wens Marijn), alle projecten (geen selectie), geen lijnen, klant of jaar (naar een voorbeeld dat Marijn vet vond).
   Work op de telefoon blijft het raster met kaarten (Marijn: 'work staat goed').
-- Desktop-home 'namen' (dec 2026, door Marijn gekozen, vervangt Panoramis; Panoramis nog te zien via `?stijl=panoramis`): dezelfde namenlijst links, alle 16 op één scherm
+- Desktop-voorstel 'namen' (dec 2026, even live geweest, Marijn: 'werkt niet', terug naar Panoramis; nog te zien via `?stijl=namen`): dezelfde namenlijst links, alle 16 op één scherm
   (`--nfs` uit schermhoogte), rechts groot 4:5-voorbeeld dat wisselt bij muis op een naam (`namesPreview()`), titel en klant/jaar eronder.
-  Staat als `data-style="namen"` op `<main>` in index.html (telefoon blijft `data-style-mobile="list"`).
   Naam 'Marijn Chaouch' groot midden in de kopbalk (`.bar .hvp-name`), links klein '© 2026 Marijn Chaouch / Photography and Film' (Marijn: naam stond nergens).
   Elke naam op één regel (Marijn: geen afbreking): lange titels hebben `short` in projects.json (Mizuno, PAL, Personal, TCS Marathon,
   PAL FW26, Bacardi, Sunnery & Ryan, Travelteq; door Marijn goedgekeurd dec 2026). Nieuw project met lange titel: eerst Marijn een korte naam vragen. Bijschriften op Panoramis wit.
