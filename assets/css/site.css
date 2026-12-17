@@ -3284,3 +3284,8 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
 }
 @media (min-width: 1100px) { body.hv-is-namen .bar .mark { font-size: 13px; } }
 @media (max-width: 719px) { body.hv-is-namen .bar .hvp-name { display: none; } }
+/* telefoon: vierkantjes nog een stap groter (Marijn, dec 2026: 'nog iets groter') */
+@media (max-width: 719px) {
+  .nl-row { gap: .24em; padding: .08em 0; }
+  .nl-thumb { width: 1.4em; height: 1.4em; }
+}
