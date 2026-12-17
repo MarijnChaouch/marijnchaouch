@@ -909,6 +909,15 @@
         shot(coverType(p), cover(p), p.title, 'hvx-thumb') + '</a>';
     }).join('') + '</div>';
   }
+  /* namenlijst (dec 2026, naar een voorbeeld dat Marijn vet vond): titel groot in hoofdletters, strak onder elkaar,
+     klein vierkant beeldje links; altijd een stilstaand beeld, zo laadt de telefoon geen video's voor de lijst */
+  function nameList(list) {
+    return '<div class="nl">' + list.map(function (p) {
+      var still = p.thumb || (coverType(p) === 'video' ? poster(cover(p)) : cover(p));
+      return '<a class="nl-row" href="' + link(p) + '">' + shot('image', still, p.title, 'nl-thumb') +
+        '<span class="nl-name">' + esc(p.title) + '</span></a>';
+    }).join('') + '</div>';
+  }
   function byYear() {
     return P.slice().sort(function (a, b) { return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || String(a.title).localeCompare(String(b.title)); });
   }
@@ -991,12 +1000,7 @@
       /* twee kanten: voor en achter (gespiegeld terug), zodat de tekst bij het 3D-draaien altijd goed leesbaar is */
       var face = 'Selected<br>(Work)<br>' + span;
       return '<div class="hvl-first"><h1 class="hvg-title"><span class="spin-f">' + face + '</span><span class="spin-b" aria-hidden="true">' + face + '</span></h1></div>' +
-        '<div class="hvl">' + byYear().map(function (p) {
-          /* klein beeldje: altijd een stilstaand beeld (bij video de poster), zo laadt de telefoon geen tien video's tegelijk */
-          var still = p.thumb || (coverType(p) === 'video' ? poster(cover(p)) : cover(p));
-          return '<a class="hvl-row" href="' + link(p) + '">' + shot('image', still, p.title, 'hvl-thumb') +
-            '<span class="hvl-t"><b>' + esc(p.title) + '</b><span>' + esc(p.client) + '</span></span><span class="hvl-y">' + esc(p.year) + '</span></a>';
-        }).join('') + '</div>' + homeTail();
+        nameList(byYear()) + homeTail();
     },
 
     marthens: function () {

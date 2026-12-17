@@ -3225,3 +3225,18 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
   .ft-meta span:last-child { flex-basis: auto; margin-left: auto; }
   .ft-name { margin-top: 40px; }
 }
+
+/* ---------- namenlijst telefoon-home (dec 2026, naar een voorbeeld dat Marijn vet vond): titels groot in hoofdletters,
+   strak onder elkaar, klein vierkant beeldje links ter hoogte van de hoofdletters ---------- */
+.nl { display: flex; flex-direction: column; padding: 8px 0 24px; }
+.nl-row { display: flex; align-items: flex-start; gap: .14em; padding: .02em 0; color: var(--ink);
+  font-size: clamp(30px, 9.2vw, 46px); font-weight: 600; line-height: .9; letter-spacing: -0.035em; text-transform: uppercase;
+  transition: opacity .25s ease; }
+.nl-thumb { flex: none; width: .72em; height: .72em; margin-top: .09em; overflow: hidden; background: var(--frame); }
+.nl-thumb > *, .nl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nl-name { min-width: 0; }
+.nl-row:active { opacity: .5; }
+@media (hover: hover) {
+  .nl:hover .nl-row { opacity: .35; }
+  .nl .nl-row:hover { opacity: 1; }
+}
