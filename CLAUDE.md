@@ -155,7 +155,7 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 ## Kop en homepage-varianten (21-10-2026)
 
 - Kop op elke pagina: links 'MARIJN CHAOUCH  PHOTOGRAPHY AND FILM' (link naar home), rechts 'MENU' / 'CLOSE' (telefoon/tablet).
-- Homepage vast (22-10-2026): telefoon Lijst (combi), desktop Panoramis. De keuzebalk is weg; opgeslagen keuzes tellen niet meer.
+- Homepage vast (22-10-2026): telefoon Lijst (combi), desktop Panoramis (sinds dec 2026 desktop 'namen', zie onder). De keuzebalk is weg; opgeslagen keuzes tellen niet meer.
   `?stijl=<naam>` werkt nog om een variant te bekijken (wordt niet bewaard). Andere varianten staan nog in `homeBuilders`.
 - Panoramis: links in de kop '© 2026 Marijn Chaouch / Photography and Film' (de mark, klein en grijs), de grote naam (`.hvp-name`, via JS in de kopbalk gezet) en het menu op één lijn; plaats en status onder de tekst onderaan, niet in de hero.
 - Panoramis op desktop is één scherm: de pagina scrolt niet, scrollen/slepen beweegt alleen de strook (`strip()` luistert op window).
@@ -164,9 +164,9 @@ wat er moet veranderen; Claude doet het werk en legt in gewone taal uit wat er g
 - Lijst (combi sinds 22-10-2026): 'Selected (Work) 24–26' smal en groot midden in het eerste scherm (`.hvl-first`), daaronder sinds dec 2026 de namenlijst
   (`nameList()`, `.nl`): titels groot in hoofdletters strak onder elkaar, vierkant beeldje links (0.9em, bijna regelhoogte; groter op wens Marijn), alle projecten (geen selectie), geen lijnen, klant of jaar (naar een voorbeeld dat Marijn vet vond).
   Work op de telefoon blijft het raster met kaarten (Marijn: 'work staat goed').
-- Desktop-voorstel 'namen' (dec 2026, nog niet gekozen; bekijken via `?stijl=namen`): dezelfde namenlijst links, alle 16 op één scherm
+- Desktop-home 'namen' (dec 2026, door Marijn gekozen, vervangt Panoramis; Panoramis nog te zien via `?stijl=panoramis`): dezelfde namenlijst links, alle 16 op één scherm
   (`--nfs` uit schermhoogte), rechts groot 4:5-voorbeeld dat wisselt bij muis op een naam (`namesPreview()`), titel en klant/jaar eronder.
-  Desktop-standaard blijft Panoramis tot Marijn kiest (dan `data-style="namen"` op `<main>` in index.html).
+  Staat als `data-style="namen"` op `<main>` in index.html (telefoon blijft `data-style-mobile="list"`).
   Elke naam op één regel (Marijn: geen afbreking): lange titels hebben `short` in projects.json (Mizuno, PAL, Personal, TCS Marathon,
   PAL FW26, Bacardi, Sunnery & Ryan, Travelteq; door Marijn goedgekeurd dec 2026). Nieuw project met lange titel: eerst Marijn een korte naam vragen. Bijschriften op Panoramis wit.
 - Portret: klein portret in het midden, naam groot en dun onderaan. Magazine: artikel-opmaak met serif-titels.
