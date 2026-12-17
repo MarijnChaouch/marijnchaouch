@@ -3267,3 +3267,5 @@ html .case .stack .item[style*="--r"]:not(.feature) video { width: 100%; height:
   .nl-row { align-items: center; gap: .22em; padding: .06em 0; }
   .nl-thumb { width: 1.12em; height: 1.12em; margin-top: 0; }
 }
+/* social als tekst naast elkaar, zelfde stijl als het mailadres */
+.ft-icons { flex-wrap: wrap; gap: 6px 24px; }

@@ -607,19 +607,18 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
-  /* footer (dec 2026, naar gakuyen.com): grote zin wit en grijs, mail en social, lijn, plaats en jaar, naam groot en afgesneden onderaan */
-  var ICONS = {
-    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
-    vimeo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7.4c-.1 2-1.5 4.7-4.2 8.2-2.8 3.6-5.1 5.4-7.1 5.4-1.2 0-2.2-1.1-3-3.4L6.1 11.6C5.5 9.3 4.9 8.2 4.2 8.2c-.1 0-.7.3-1.6 1L1.6 7.9l3-2.6C6 4.1 7 3.5 7.7 3.4c1.6-.2 2.6.9 3 3.3.4 2.6.7 4.2.8 4.8.5 2.1 1 3.2 1.5 3.2.4 0 1.1-.7 2-2.1.9-1.4 1.4-2.5 1.5-3.2.1-1.2-.4-1.8-1.5-1.8-.5 0-1 .1-1.5.3 1-3.3 2.9-4.9 5.8-4.8 2.1.1 3.1 1.4 2.9 4.1z"/></svg>',
-    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg>'
-  };
+  /* footer (dec 2026, naar gakuyen.com): mail en social als tekst, lijn, plaats en jaar, naam groot en afgesneden onderaan */
   function footer() {
     var f = document.querySelector('footer.foot');
     if (!f) return;
     var contact = /contact/.test(location.pathname);
     var social = [['instagram', 'Instagram'], ['vimeo', 'Vimeo'], ['linkedin', 'LinkedIn']]
       .filter(function (s) { return S[s[0]]; })
-      .map(function (s) { return '<a class="ft-ico" href="' + esc(S[s[0]]) + '" target="_blank" rel="noopener" aria-label="' + s[1] + '">' + ICONS[s[0]] + '</a>'; })
+      /* tekst in plaats van ronde iconen (Marijn: icoontje 'heel lelijk', dec 2026); Instagram als @naam */
+      .map(function (s) {
+        var label = s[0] === 'instagram' ? '@' + String(S.instagram).replace(/\/+$/, '').split('/').pop() : s[1];
+        return '<a class="ft-mail" href="' + esc(S[s[0]]) + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+      })
       .join('');
     f.classList.add('ft');
     f.innerHTML =
