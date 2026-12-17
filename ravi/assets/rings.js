@@ -8,7 +8,7 @@ window.RINGS = [
     text: "A heavy signet in sterling silver, its face broken open by molten texture around a deep sapphire." },
   { slug: "ovaa", cut: "media/ai/ovaa.png", name: "Ovaa", metal: "Gold", stone: "Ruby", photos: 10, tint: "#5E1A24", ig: "DL1r85XtWLr",
     text: "Square cut rubies set into a rough cast of yellow gold, like coals still glowing in the fire." },
-  { slug: "jan-haye", cut: "media/ai/jan-haye.png", name: "Jan Haye", metal: "Gold", stone: "Ruby", photos: 5, tint: "#7A5A22", ig: "Dcu_9NlDd_o",
+  { slug: "jan-haye", cut: "media/ai/jan-haye-v2.png", name: "Jan Haye", metal: "Gold", stone: "Ruby", photos: 5, tint: "#7A5A22", ig: "Dcu_9NlDd_o",
     text: "A polished gold signet with a hidden ruby on the shoulder, only visible when the hand turns." },
   { slug: "aloe", cut: "media/ai/aloe.png", name: "Aloe", metal: "Silver", stone: "Peridot", photos: 4, tint: "#5B6530", ig: "DdY7-5giGJE",
     text: "Clean silver planes meet a torn, organic edge that holds a single green peridot." },
